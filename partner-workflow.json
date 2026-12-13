@@ -1,0 +1,48 @@
+{
+  "exampleType": "synthetic portfolio handoff",
+  "discovery": {
+    "source": "web search",
+    "resultUrl": "https://northstar.example/",
+    "companyName": "Northstar Media",
+    "normalisedDomain": "northstar.example"
+  },
+  "qualification": {
+    "recommendation": "keep",
+    "reason": "The example company describes publisher partnerships in the target market.",
+    "evidence": [
+      {
+        "type": "synthetic company profile",
+        "url": "https://northstar.example/partners",
+        "observation": "The example profile lists publisher partnerships."
+      }
+    ]
+  },
+  "crm": {
+    "companyId": "demo-company-01",
+    "contacts": [
+      {
+        "contactId": "demo-contact-01",
+        "companyId": "demo-company-01",
+        "name": "Taylor Example",
+        "role": "Partnerships Manager",
+        "matchStatus": "confirmed in fixture"
+      }
+    ]
+  },
+  "communication": {
+    "channel": "Telegram Business",
+    "contactId": "demo-contact-01",
+    "eventId": "demo-101",
+    "chatPolicy": "allowed",
+    "message": "Could you send the pilot brief by Friday? We can review it next week."
+  },
+  "proposedTask": {
+    "taskKey": "demo-reply",
+    "companyId": "demo-company-01",
+    "contactId": "demo-contact-01",
+    "kind": "reply",
+    "status": "open",
+    "evidenceMessageIds": ["demo-101"],
+    "draft": "Thanks for the note. I’ll share the pilot brief by Friday so you can review it next week."
+  }
+}

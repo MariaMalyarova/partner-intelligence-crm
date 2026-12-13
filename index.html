@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive portfolio demo of a Telegram-to-CRM workflow.">
+  <title>Communication Demo | Partner Intelligence &amp; CRM Automation</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="./">Partner Intelligence &amp; CRM Automation</a>
+      <span class="byline">Portfolio demo · Maria Malyarova</span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">From Telegram<br>to a CRM task.</h1>
+      <p>Run a synthetic partner conversation through the workflow. See what happens when a message is repeated, a contact is ambiguous, or a chat lacks approval.</p>
+    </section>
+    <div class="workspace">
+      <section class="scenarios" aria-labelledby="scenarios-heading">
+        <h2 id="scenarios-heading">Choose a scenario</h2>
+        <div id="scenario-buttons"></div>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Workflow output</h2>
+        <div id="result" aria-live="polite">
+          <p>Loading scenarios…</p>
+        </div>
+      </section>
+    </div>
+    <footer>Synthetic messages and simulated AI responses. The demo runs in your browser.</footer>
+    <noscript>Enable JavaScript to run the interactive scenarios.</noscript>
+  </main>
+</body>
+</html>
