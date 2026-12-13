@@ -53,6 +53,8 @@ The diagram shows the intended handoffs across all modules. Earlier research and
 
 See the [technical walkthrough](workflow-json.md) for what the JSON exports show and the [synthetic JSON example](partner-workflow.json) for a sample handoff from search input to CRM task.
 
+For the worker and reliability decisions, see [Preventing duplicate work in the Telegram-to-CRM pilot](replay-and-recovery.md). It includes PostgreSQL and worker excerpts and walks through a scheduled failure, what I verified and how I preserved the retry boundary.
+
 ## What I verified
 
 - Live n8n ingestion captured both inbound and outbound Telegram Business messages in PostgreSQL.
@@ -73,4 +75,10 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 | Ambiguous contact | One review task and zero analysis runs. |
 | Unapproved chat | Zero analysis runs and zero CRM tasks. |
 
-With Node.js 22 or later, run `node --test scenarios.test.mjs`. No package installation is required. The [scenario harness](scenarios.mjs) exercises the project’s [conversation logic](conversation.mjs), which validates source quotes and builds task state.
+With Node.js 22 or later, run both suites without installing dependencies.
+
+```sh
+node --test scenarios.test.mjs conversation.test.mjs
+```
+
+The [scenario tests](scenarios.test.mjs) cover access, ambiguous contact matches, repeated events and evidence checks. The [conversation tests](conversation.test.mjs) exercise reply updates and closure, follow-up waiting, agreement revisions, late events and manager commitments in the [conversation logic](conversation.mjs).
